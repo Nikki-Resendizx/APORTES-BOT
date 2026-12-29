@@ -666,6 +666,7 @@ async function sendWelcome(ctx) {
 bot.start(sendWelcome);
 bot.help((ctx) => sendStoredSource(ctx, commandTextSource("help"), ctx.from, []));
 bot.action("TOPIC_BAN", async (ctx) => {
+  if (!isAdmin(ctx.from.id)) return ctx.answerCbQuery("⛔ Solo administradores.", { show_alert: true });
   await ctx.answerCbQuery();
   const user = await topicUser(ctx);
   if (!user) return ctx.reply("❌ No pude identificar al usuario de este tema.");
@@ -681,6 +682,7 @@ bot.action("TOPIC_BAN", async (ctx) => {
 });
 
 bot.action("TOPIC_BAN_CONFIRM", async (ctx) => {
+  if (!isAdmin(ctx.from.id)) return ctx.answerCbQuery("⛔ Solo administradores.", { show_alert: true });
   await ctx.answerCbQuery();
   const user = await topicUser(ctx);
   if (!user) return ctx.reply("❌ No pude identificar al usuario de este tema.");
@@ -693,11 +695,13 @@ bot.action("TOPIC_BAN_CONFIRM", async (ctx) => {
 });
 
 bot.action("TOPIC_BAN_CANCEL", async (ctx) => {
+  if (!isAdmin(ctx.from.id)) return ctx.answerCbQuery("⛔ Solo administradores.", { show_alert: true });
   await ctx.answerCbQuery();
   return ctx.editMessageText("❌ Baneo cancelado.", topicModerationKeyboard());
 });
 
 bot.action("TOPIC_UNBAN", async (ctx) => {
+  if (!isAdmin(ctx.from.id)) return ctx.answerCbQuery("⛔ Solo administradores.", { show_alert: true });
   await ctx.answerCbQuery();
   const user = await topicUser(ctx);
   if (!user) return ctx.reply("❌ No pude identificar al usuario de este tema.");
@@ -707,6 +711,7 @@ bot.action("TOPIC_UNBAN", async (ctx) => {
 });
 
 bot.action("TOPIC_INFO", async (ctx) => {
+  if (!isAdmin(ctx.from.id)) return ctx.answerCbQuery("⛔ Solo administradores.", { show_alert: true });
   await ctx.answerCbQuery();
   const user = await topicUser(ctx);
   if (!user) return ctx.reply("❌ No pude identificar al usuario de este tema.");
@@ -1102,11 +1107,13 @@ bot.command("setwelcome", (ctx) => {
 });
 
 bot.action("W_MENU", async (ctx) => {
+  if (!isAdmin(ctx.from.id)) return ctx.answerCbQuery("⛔ Solo administradores.", { show_alert: true });
   await ctx.answerCbQuery();
   return ctx.editMessageText("👋 CONFIGURAR BIENVENIDA\n\nElige una opción:", welcomeMenu());
 });
 
 bot.action("W_TXT", async (ctx) => {
+  if (!isAdmin(ctx.from.id)) return ctx.answerCbQuery("⛔ Solo administradores.", { show_alert: true });
   await ctx.answerCbQuery();
   pending.set(ctx.from.id, { type: "welcome_text" });
   return ctx.reply(
@@ -1124,6 +1131,7 @@ bot.action("W_TXT", async (ctx) => {
 });
 
 bot.action("W_MEDIA", async (ctx) => {
+  if (!isAdmin(ctx.from.id)) return ctx.answerCbQuery("⛔ Solo administradores.", { show_alert: true });
   await ctx.answerCbQuery();
   pending.set(ctx.from.id, { type: "welcome_media" });
   return ctx.reply(
@@ -1133,6 +1141,7 @@ bot.action("W_MEDIA", async (ctx) => {
 });
 
 bot.action("W_BUTTONS", async (ctx) => {
+  if (!isAdmin(ctx.from.id)) return ctx.answerCbQuery("⛔ Solo administradores.", { show_alert: true });
   await ctx.answerCbQuery();
   const buttons = db.getWelcomeButtons();
   const lines = buttons.length ? buttons.map((b, i) => (i + 1) + ". " + b.text + (b.url ? " → " + b.url : "") + (b.style ? " [" + b.style + "]" : "")).join("\n") : "No hay botones configurados.";
@@ -1146,20 +1155,24 @@ bot.action("W_BUTTONS", async (ctx) => {
   );
 });
 bot.action("W_BTN_ADD", async (ctx) => {
+  if (!isAdmin(ctx.from.id)) return ctx.answerCbQuery("⛔ Solo administradores.", { show_alert: true });
   await ctx.answerCbQuery();
   pending.set(ctx.from.id, { type: "welcome_button" });
   return ctx.reply("🔘 Envía:\n#p Texto | https://ejemplo.com\n\n#p = primary azul\n#r = danger rojo\n#g = success verde");
 });
 bot.action("W_BTN_CLEAR", async (ctx) => {
+  if (!isAdmin(ctx.from.id)) return ctx.answerCbQuery("⛔ Solo administradores.", { show_alert: true });
   await ctx.answerCbQuery();
   db.setWelcomeButtons([]);
   return ctx.reply("✅ Botones eliminados.", welcomeMenu());
 });
 bot.action("W_VARS", async (ctx) => {
+  if (!isAdmin(ctx.from.id)) return ctx.answerCbQuery("⛔ Solo administradores.", { show_alert: true });
   await ctx.answerCbQuery();
   return ctx.reply("🧩 VARIABLES\n\n{mencion} → mención clicable del usuario\n{nombre} → nombre completo\n{username} → @username\n{userid} → ID de Telegram");
 });
 bot.action("W_PREVIEW", async (ctx) => {
+  if (!isAdmin(ctx.from.id)) return ctx.answerCbQuery("⛔ Solo administradores.", { show_alert: true });
   await ctx.answerCbQuery();
   const fakeUser = ctx.from;
   const stored = db.getWelcomeSource();
@@ -1170,6 +1183,7 @@ bot.action("W_PREVIEW", async (ctx) => {
   return ctx.reply("👆 Vista previa actual.", welcomeMenu());
 });
 bot.action("W_DELETE", async (ctx) => {
+  if (!isAdmin(ctx.from.id)) return ctx.answerCbQuery("⛔ Solo administradores.", { show_alert: true });
   await ctx.answerCbQuery();
   db.clearWelcome();
   pending.delete(ctx.from.id);
@@ -1177,6 +1191,7 @@ bot.action("W_DELETE", async (ctx) => {
 });
 
 bot.action("QR_MENU", async (ctx) => {
+  if (!isAdmin(ctx.from.id)) return ctx.answerCbQuery("⛔ Solo administradores.", { show_alert: true });
   await ctx.answerCbQuery();
   return ctx.editMessageText("⚡ RESPUESTAS RÁPIDAS\n\nCrea una palabra o comando y luego configura su contenido desde un submenú.", Markup.inlineKeyboard([
     [Markup.button.callback("➕ Crear palabra/comando", "QR_ADD")],
@@ -1186,11 +1201,13 @@ bot.action("QR_MENU", async (ctx) => {
   ]));
 });
 bot.action("QR_ADD", async (ctx) => {
+  if (!isAdmin(ctx.from.id)) return ctx.answerCbQuery("⛔ Solo administradores.", { show_alert: true });
   await ctx.answerCbQuery();
   pending.set(ctx.from.id, { type: "quick_command" });
   return ctx.reply("1️⃣ Escribe la palabra o comando que activará la respuesta.\n\nEjemplos: contacto  o  /contacto");
 });
 bot.action("QR_LIST", async (ctx) => {
+  if (!isAdmin(ctx.from.id)) return ctx.answerCbQuery("⛔ Solo administradores.", { show_alert: true });
   await ctx.answerCbQuery();
   const items = Object.entries(db.getQuickResponses());
   if (!items.length) return ctx.reply("📋 No hay respuestas rápidas.", quickMenu());
@@ -1207,6 +1224,7 @@ bot.action("QR_LIST", async (ctx) => {
   ]));
 });
 bot.action("QR_DELETE", async (ctx) => {
+  if (!isAdmin(ctx.from.id)) return ctx.answerCbQuery("⛔ Solo administradores.", { show_alert: true });
   await ctx.answerCbQuery();
   if (!Object.keys(db.getQuickResponses()).length) return ctx.reply("No hay respuestas para eliminar.", quickMenu());
   pending.set(ctx.from.id, { type: "quick_delete" });
@@ -1214,12 +1232,14 @@ bot.action("QR_DELETE", async (ctx) => {
 });
 
 bot.action("QR_CONFIG", async (ctx) => {
+  if (!isAdmin(ctx.from.id)) return ctx.answerCbQuery("⛔ Solo administradores.", { show_alert: true });
   await ctx.answerCbQuery();
   const p = pending.get(ctx.from.id);
   if (!p?.command) return ctx.reply("❌ No hay una respuesta en edición.");
   return ctx.editMessageText("⚡ CONFIGURAR: " + p.command + "\n\nSelecciona qué quieres agregar o modificar:", quickMenu(p.command));
 });
 bot.action("QR_TEXT", async (ctx) => {
+  if (!isAdmin(ctx.from.id)) return ctx.answerCbQuery("⛔ Solo administradores.", { show_alert: true });
   await ctx.answerCbQuery();
   const p = pending.get(ctx.from.id);
   if (!p?.command) return ctx.reply("❌ No hay una respuesta en edición.");
@@ -1237,6 +1257,7 @@ bot.action("QR_TEXT", async (ctx) => {
   );
 });
 bot.action("QR_MEDIA", async (ctx) => {
+  if (!isAdmin(ctx.from.id)) return ctx.answerCbQuery("⛔ Solo administradores.", { show_alert: true });
   await ctx.answerCbQuery();
   const p = pending.get(ctx.from.id);
   if (!p?.command) return ctx.reply("❌ No hay una respuesta en edición.");
@@ -1244,12 +1265,14 @@ bot.action("QR_MEDIA", async (ctx) => {
   return ctx.reply("🖼️ Envía la multimedia CON su caption/texto. El caption conservará el formato de Telegram y acepta {mencion}, {nombre}, {username} y {userid}.");
 });
 bot.action("QR_BUTTONS", async (ctx) => {
+  if (!isAdmin(ctx.from.id)) return ctx.answerCbQuery("⛔ Solo administradores.", { show_alert: true });
   await ctx.answerCbQuery();
   const p = pending.get(ctx.from.id);
   if (!p?.command) return ctx.reply("❌ No hay una respuesta en edición.");
   return ctx.reply("🔘 BOTONES STYLE PARA " + p.command, quickButtonMenu());
 });
 bot.action("QR_BTN_ADD", async (ctx) => {
+  if (!isAdmin(ctx.from.id)) return ctx.answerCbQuery("⛔ Solo administradores.", { show_alert: true });
   await ctx.answerCbQuery();
   const p = pending.get(ctx.from.id);
   if (!p?.command) return ctx.reply("❌ No hay una respuesta en edición.");
@@ -1257,6 +1280,7 @@ bot.action("QR_BTN_ADD", async (ctx) => {
   return ctx.reply("🔘 Envía:\n#p Texto | https://ejemplo.com\n#r Texto | https://ejemplo.com\n#g Texto | https://ejemplo.com");
 });
 bot.action("QR_BTN_CLEAR", async (ctx) => {
+  if (!isAdmin(ctx.from.id)) return ctx.answerCbQuery("⛔ Solo administradores.", { show_alert: true });
   await ctx.answerCbQuery();
   const p = pending.get(ctx.from.id);
   if (!p?.command) return ctx.reply("❌ No hay una respuesta en edición.");
@@ -1264,6 +1288,7 @@ bot.action("QR_BTN_CLEAR", async (ctx) => {
   return ctx.reply("✅ Botones eliminados.", quickButtonMenu());
 });
 bot.action("QR_PREVIEW", async (ctx) => {
+  if (!isAdmin(ctx.from.id)) return ctx.answerCbQuery("⛔ Solo administradores.", { show_alert: true });
   await ctx.answerCbQuery();
   const p = pending.get(ctx.from.id);
   if (!p?.command) return ctx.reply("❌ No hay una respuesta en edición.");
@@ -1276,6 +1301,7 @@ bot.action("QR_PREVIEW", async (ctx) => {
   else await ctx.reply("⚠️ La respuesta aún no tiene contenido.");
 });
 bot.action("QR_DONE", async (ctx) => {
+  if (!isAdmin(ctx.from.id)) return ctx.answerCbQuery("⛔ Solo administradores.", { show_alert: true });
   await ctx.answerCbQuery();
   const p = pending.get(ctx.from.id);
   if (!p?.command) return ctx.reply("❌ No hay una respuesta en edición.");
